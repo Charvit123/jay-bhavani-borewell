@@ -73,7 +73,7 @@ export const services: Service[] = [
       { title: 'Rock drilling', text: 'Down-the-hole hammers for sites with rock near the surface.' },
       { title: 'Soil and pile tests', text: 'Boreholes, resistivity and plate load tests before design, and support for pile pull-out tests.' },
     ],
-    receive: ['Daily count of holes by block and row', 'Depth and ground record for each hole', 'A list of refusals and re-drills'],
+    receive: ['Daily count of holes by block and row', 'Depth and ground record', 'A list of refusals and re-drills'],
     needFromYou: ['Pile layout and hole schedule', 'Soil report, if you have one', 'Target holes per day and start date'],
   },
   {

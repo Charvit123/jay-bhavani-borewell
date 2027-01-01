@@ -1,6 +1,6 @@
 import { Title } from '../components/Title'
 import { IndiaMap, WorkMap } from '../components/WorkMap'
-import { site } from '../config/site'
+import { asset, site } from '../config/site'
 import { projects } from '../data/company'
 import { regions } from '../data/regions'
 
@@ -21,7 +21,7 @@ export function Projects() {
           <h2>Finished work</h2>
           <ul className="proj">
             {projects.map((p) => (
-              <li key={p.title}>{p.photo && <img src={p.photo} alt={p.title} loading="lazy" />}<h3>{p.title}</h3><p>{p.place}, {p.year}</p><p>{p.work}</p><p><b>{p.result}</b></p></li>
+              <li key={p.title}>{p.photo && <img src={asset(p.photo)} alt={p.title} loading="lazy" />}<h3>{p.title}</h3><p>{p.place}, {p.year}</p><p>{p.work}</p><p><b>{p.result}</b></p></li>
             ))}
           </ul>
         </section>

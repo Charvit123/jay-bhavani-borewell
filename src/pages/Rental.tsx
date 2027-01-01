@@ -12,6 +12,7 @@ export function Rental() {
   const [ground, setGround] = useState<(typeof filters)[number]>('All')
   const { picks, toggle } = usePicks()
   const list = machines.filter((m) => ground === 'All' || m.ground === ground || m.ground === 'Soil and rock' || picks.includes(m.slug))
+  const full = machineListConfirmed || site.reviewMode
   return (
     <>
       <Title>Drilling rigs and soil testing machines on rent</Title>
@@ -21,22 +22,27 @@ export function Rental() {
       </header>
       <section className="wrap sec">
         <div className="bar-head">
-          <h2>Pick your machines</h2>
+          <h2>{machineListConfirmed ? 'Pick your machines' : 'Which type of machine do you need?'}</h2>
           <fieldset className="seg">
             <legend>Ground at your site</legend>
             {filters.map((f) => <label key={f}><input type="radio" name="ground" checked={ground === f} onChange={() => setGround(f)} /><span>{f === 'All' ? 'Not sure' : f}</span></label>)}
           </fieldset>
         </div>
-        {!machineListConfirmed && site.reviewMode && <p><mark className="fill">Sample machines with typical figures. Send your real list, or edit src/data/machines.ts.</mark></p>}
+        {!machineListConfirmed && <p>These are common machine types. We confirm the exact machine, its specification and availability when you enquire.</p>}
+        {!machineListConfirmed && site.reviewMode && <p><mark className="fill">Sample machines with typical figures. The published site shows only the types. Send your real list, or edit src/data/machines.ts.</mark></p>}
         <ul className="rigs" aria-live="polite">
           {list.map((m) => (
             <li key={m.slug}>
               <Pick slug={m.slug} picks={picks} toggle={toggle}>
                 <b>{m.name}</b>
                 <span>{m.goodFor}</span>
-                <span className="depth"><strong>{m.maxDepth} m</strong> usual maximum depth<i style={{ width: `${(m.maxDepth / 300) * 100}%` }} /></span>
-                <span className="spec">Hole: {m.hole}</span>
-                <span className="spec">Comes with: {m.comesWith}</span>
+                {full && (
+                  <>
+                    <span className="depth"><strong>{m.maxDepth} m</strong> usual maximum depth<i style={{ width: `${(m.maxDepth / 300) * 100}%` }} /></span>
+                    <span className="spec">Hole: {m.hole}</span>
+                    <span className="spec">Comes with: {m.comesWith}</span>
+                  </>
+                )}
               </Pick>
             </li>
           ))}

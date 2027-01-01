@@ -26,8 +26,8 @@ export function About() {
         <div><p className="guj" lang="gu">જય ભવાની</p><p className="guj-note">Jay Bhavani, the name we work under</p></div>
         <div>
           <p className="lead">{site.companyName} drills for water, tests soil and prepares foundations. Our base is Rajkot, in the middle of Saurashtra, where hard basalt and scarce water leave little room for guesswork.</p>
-          <p className="lead">That ground taught us how to work: choose the method for the rock, watch every metre, and write down what comes up. We bring the same discipline to a single borewell and to a plant site with thousands of holes.</p>
-          <p className="lead">Large projects need more than a rig. They need a planned crew, insured machines, daily numbers and papers that pass a vendor check. We are set up to give you all four.</p>
+          <p className="lead">That ground taught us how to work: choose the method for the rock, watch every metre, and write down what comes up. We bring the same discipline to a single borewell and to a large plant site.</p>
+          <p className="lead">Large projects need more than a rig. They need a planned crew, insured machines and papers ready for a vendor check. We are set up to give you all three.</p>
         </div>
       </section>
       <section className="wrap"><Record /><Photos /></section>

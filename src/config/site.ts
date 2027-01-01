@@ -1,12 +1,12 @@
 /**
  * Everything about the company lives here.
  *
- * reviewMode: true  -> yellow marks show what still needs real details.
- * reviewMode: false -> unconfirmed items and sample map dots are hidden.
- *                      Switch to this before going live.
+ * reviewMode is on while you work on your computer (npm run dev) and off in the
+ * published site. When on, yellow marks show what still needs real details.
+ * When off, samples and unconfirmed items are hidden.
  */
 export const site = {
-  reviewMode: true,
+  reviewMode: import.meta.env.DEV,
 
   /** Shown in page titles and WhatsApp messages. Change it here and in index.html. */
   companyName: 'Jay Bhavani Borewell',
@@ -35,5 +35,8 @@ export const photos: { src: string | null; alt: string }[] = [
   { src: null, alt: 'Your rig at work' },
   { src: null, alt: 'A finished project' },
 ]
+
+/** Address of a file in public/. Needed because the site can live in a subfolder, as on github.io. */
+export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, '')
 
 export const telLink = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`

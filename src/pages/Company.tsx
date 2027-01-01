@@ -22,7 +22,7 @@ export function Company() {
           <div className="wrap sec split">
             <div>
               <h2>Vendor papers</h2>
-              <p className="lead">Everything your purchase team needs to register us. Ask for the set with your enquiry.</p>
+              <p className="lead">The papers we hold, for your purchase team. Ask for the set with your enquiry.</p>
             </div>
             <ul className="papers">{papers.map((p) => <li key={p.name}>{p.name}{p.have ? <b className="yes"><Icon name="check" />Yes</b> : <mark className="fill">Do you have this?</mark>}</li>)}</ul>
           </div>

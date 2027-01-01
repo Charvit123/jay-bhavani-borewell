@@ -1,4 +1,4 @@
-import { site } from '../config/site'
+import { asset, site } from '../config/site'
 
 const files = {
   /** Name only, for small places such as the top bar */
@@ -10,5 +10,5 @@ const files = {
 }
 
 export function Logo({ kind = 'small' }: { kind?: keyof typeof files }) {
-  return <img {...files[kind]} className={`logo ${kind}`} alt={site.companyName} />
+  return <img {...files[kind]} src={asset(files[kind].src)} className={`logo ${kind}`} alt={site.companyName} />
 }

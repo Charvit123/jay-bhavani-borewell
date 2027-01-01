@@ -34,9 +34,19 @@ npm test
 
 To change the name, edit `companyName` in `site.ts` and the titles in `index.html`. The logo files are `logo.svg` (top bar), `logo-full.svg` (white backgrounds), `logo-full-light.svg` (footer) and `favicon.svg`, all in `public/`.
 
-## Before going live
+## Still to do
 
 1. Put the real places in `workedIn`.
 2. Replace the sample machines. Fill in `record` and `photos` with real numbers and photos only.
-3. Set `reviewMode` to `false`. This hides the yellow marks, sample dots and unconfirmed items.
-4. Configure the host to serve `index.html` for unknown paths, because the site uses client-side routes.
+
+Yellow marks, sample dots and sample machine figures show only on your computer. The published site hides them.
+
+## Publish
+
+The live site is https://charvit123.github.io/jay-bhavani-borewell/. Commit and push your change to `main`, then run:
+
+```bash
+bash deploy.sh
+```
+
+It builds the site and pushes it to the `gh-pages` branch, which GitHub Pages serves. For your own domain, set `BASE_PATH=/` and change the image address in `index.html`.

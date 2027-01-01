@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { asset } from '../config/site'
 import { depthAt } from '../lib/depth'
 
 const stops = [
@@ -38,8 +39,8 @@ export function Descent() {
   return (
     <section className="descent" ref={ref} aria-labelledby="descent-title">
       <picture>
-        <source media="(max-width: 760px)" srcSet="/images/strata-phone.webp" />
-        <img src="/images/strata.webp" alt="Cut through the ground: soil, clay, sand, gravel, weathered rock, basalt and water-bearing fractures, with a drill rod going down" loading="lazy" />
+        <source media="(max-width: 760px)" srcSet={asset('/images/strata-phone.webp')} />
+        <img src={asset('/images/strata.webp')} alt="Cut through the ground: soil, clay, sand, gravel, weathered rock, basalt and water-bearing fractures, with a drill rod going down" loading="lazy" />
       </picture>
       <div className="gauge" aria-hidden="true"><b>{metres}</b> m</div>
       <div className="wrap descent-in">

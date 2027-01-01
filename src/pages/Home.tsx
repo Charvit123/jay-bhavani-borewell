@@ -10,9 +10,9 @@ import { services } from '../data/services'
 
 const proof = [
   { title: 'Registered, and easy to check', text: `GSTIN ${site.gstin}. Look us up on the GST portal before you call.` },
-  { title: 'Insured crew and machines', text: 'Cover is in place before a rig leaves the yard. Ask us for the certificate.' },
+  { title: 'Insured crew and machines', text: 'Ask for the insurance papers with your enquiry.' },
   { title: 'Vendor papers ready', text: `${vendorPapers.filter((p) => p.have).length} documents that purchase teams ask for, ready to send.` },
-  { title: 'Every hole on record', text: 'Depth, ground and photographs are logged against each hole number.' },
+  { title: 'One base, all of India', text: 'Our rigs are on wheels. We start from Rajkot and work in any state.' },
 ]
 
 const tiles = [

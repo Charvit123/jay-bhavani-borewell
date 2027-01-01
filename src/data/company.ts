@@ -21,7 +21,6 @@ export const practice = [
   { title: 'A method for each site', text: 'Machine, crew size, access and daily output are planned before mobilisation.' },
   { title: 'Site rules come first', text: 'We work to your induction, permit and protective equipment rules.' },
   { title: 'Daily progress', text: 'Metres drilled, holes finished, delays and their reasons, sent every working day.' },
-  { title: 'Records you can audit', text: 'Logs, photographs and test sheets are tied to each hole number.' },
   { title: 'Ways to engage us', text: 'Per metre, per hole, lump sum or rig on rent, depending on how certain the scope is.' },
 ]
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { asset } from '../config/site'
 import type { Clip as Name } from '../data/services'
 import { toggleMotion, useMotion } from '../lib/motion'
 
@@ -31,7 +32,7 @@ export function Clip({ name, label, eager = false }: { name: Name; label: string
 
   return (
     <div className={`clip clip-${name}${motion ? '' : ' still'}`}>
-      <video ref={ref} src={`/video/${file}.mp4`} poster={`/video/${file}.jpg`} preload={eager ? 'auto' : 'none'} muted loop playsInline aria-label={label} />
+      <video ref={ref} src={asset(`/video/${file}.mp4`)} poster={asset(`/video/${file}.jpg`)} preload={eager ? 'auto' : 'none'} muted loop playsInline aria-label={label} />
       {eager && <MotionButton className="clip-btn" />}
     </div>
   )
