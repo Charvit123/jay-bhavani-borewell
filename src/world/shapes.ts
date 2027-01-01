@@ -330,16 +330,12 @@ const makers: Record<string, Maker> = {
   india: (o, n) => {
     const a = floor(n * (workedIn.length ? 0.96 : 0.985))
     const pts = fromPicture(a, indiaMap.width, indiaMap.height, 2, (c) => {
-      const parts = [new Path2D(indiaMap.rest), new Path2D(indiaMap.home)]
+      const land = new Path2D(indiaMap.outline)
       c.fillStyle = c.strokeStyle = '#00f'
-      c.lineWidth = 3
-      parts.forEach((p) => c.stroke(p))
-      // Leaves only the outer half of the line, so no state border shows
-      c.globalCompositeOperation = 'destination-out'
-      parts.forEach((p) => { c.fill(p); c.lineWidth = 0.6; c.stroke(p) })
-      c.globalCompositeOperation = 'destination-over'
+      c.lineWidth = 1.5
+      c.stroke(land)
       c.globalAlpha = 0.2
-      parts.forEach((p) => c.fill(p))
+      c.fill(land)
     })
     pts.forEach(([x, y, , w], i) => o.set([(x - indiaMap.width / 2) * mapScale, -(y - indiaMap.height / 2) * mapScale, (w - 0.5) * 0.1, 0.06], i * 4))
     // The base, and every place in workedIn

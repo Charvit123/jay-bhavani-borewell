@@ -409,7 +409,6 @@ html:has(.launch[open]) { overflow: hidden; }
 .flat-map circle { fill: var(--orange); }
 .proj { display: grid; gap: 2.5rem; margin-top: 2rem; }
 .proj img { width: 100%; margin-bottom: 1rem; border-radius: 10px; }
-.credit { padding-bottom: 2rem; font-size: 1rem; color: var(--dim); }
 
 /* Footer: the water table */
 .foot { padding-top: 24svh; }
