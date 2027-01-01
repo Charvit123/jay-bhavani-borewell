@@ -11,7 +11,7 @@ const stops = [
   { depth: '60 to 300 m', name: 'Water borewells', to: '/services/water-borewells', text: 'Through soil and rock to the fractures that carry water.' },
 ]
 
-/** The visitor scrolls and the auger drills. The 3D world reads this section through data-core. */
+/** The rig from "Rigs on rent" drives onto the ground here, the visitor scrolls and its auger drills. The 3D world reads this section through data-core. */
 export function Descent() {
   const ref = useRef<HTMLElement>(null)
   const count = useRef<HTMLElement>(null)
@@ -37,8 +37,9 @@ export function Descent() {
   return (
     <section className="descent" ref={ref} data-core aria-labelledby="descent-title">
       {/* Colour and points for each part of the way down */}
-      <i className="mark" style={{ top: 0, height: '40%' }} data-beat="earth" />
-      <i className="mark" style={{ top: '52%', height: '22%' }} data-beat="deep" />
+      <i className="mark" style={{ top: 0, height: '30%' }} data-beat="rig" data-rig />
+      <i className="mark" style={{ top: '40%', height: '8%' }} data-beat="earth" />
+      <i className="mark" style={{ top: '58%', height: '18%' }} data-beat="deep" />
       <i className="mark" style={{ top: '88%', height: '12%' }} data-beat="jet" />
       <div className="descent-in">
         <div className="wrap">

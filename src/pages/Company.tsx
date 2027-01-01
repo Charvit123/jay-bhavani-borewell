@@ -24,7 +24,7 @@ export function Company() {
         </div>
       </section>
       {papers.length > 0 && (
-        <section className="wrap beat" data-beat="cores">
+        <section className="wrap beat" data-beat="papers">
           <div className="half">
             <Kinetic>Vendor papers</Kinetic>
             <p className="lead">The papers we hold, for your purchase team. Ask for the set with your enquiry.</p>

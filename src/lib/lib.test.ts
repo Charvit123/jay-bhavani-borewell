@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest'
 import { site } from '../config/site'
-import { regionMap, toMap } from '../data/mapShapes'
-import { places, sampleDots, workedIn } from '../data/places'
-import { beatAt, stepMorph, type Morph } from './beats'
+import { indiaMap, toIndia } from '../data/mapShapes'
+import { places, workedIn } from '../data/places'
+import { beatAt, stepMorph, turn, type Morph } from './beats'
 import { depthAt, stopAt } from './depth'
 import { embankmentBoreholes } from './boreholes'
 import { enquiryMessage, whatsappLink } from './enquiry'
@@ -25,10 +25,10 @@ test('whatsapp link uses an Indian mobile number and encodes line breaks', () =>
 
 test('every place is on the map, and every listed name is known', () => {
   for (const [name, at] of Object.entries(places)) {
-    const p = toMap(...at)
-    expect(p.x > 0 && p.x < regionMap.width && p.y > 0 && p.y < regionMap.height, name).toBe(true)
+    const p = toIndia(...at)
+    expect(p.x > 0 && p.x < indiaMap.width && p.y > 0 && p.y < indiaMap.height, name).toBe(true)
   }
-  for (const n of [...workedIn, ...sampleDots]) expect(places[n], n).toBeDefined()
+  for (const n of workedIn) expect(places[n], n).toBeDefined()
 })
 
 test('depth gauge runs from the surface to 300 m and never goes back up', () => {
@@ -64,4 +64,17 @@ test('the morph always arrives, and never jumps between unrelated shapes', () =>
   expect(s.m).toBeCloseTo(0.3, 1)
   for (let i = 0; i < 400; i++) s = stepMorph(s, { a: 'z', b: 'z', mix: 0 }, 1 / 60)
   expect(s.m < 0.02 ? s.a : s.b).toBe('z')
+})
+
+test('two parts with the same shape keep it still', () => {
+  let s: Morph = { a: 'x', b: 'rig', m: 1 }
+  for (let i = 0; i <= 60; i++) s = stepMorph(s, { a: 'rig', b: 'rig', mix: i / 60 }, 1 / 60)
+  expect(s).toEqual({ a: 'rig', b: 'rig', m: 0 })
+})
+
+test('turning between two angles takes the short way', () => {
+  const near = (a: number, b: number) => expect(Math.cos(a - b)).toBeCloseTo(1, 5)
+  near(turn(0.2, 0.2 + 12 * Math.PI, 0.5), 0.2)
+  near(turn(3, -3, 0.5), Math.PI)
+  near(turn(1, 2, 1), 2)
 })

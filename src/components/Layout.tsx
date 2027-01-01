@@ -17,7 +17,7 @@ const links = [
   ['/rental', 'Rental', 'rig'],
   ['/projects', 'Projects', 'india'],
   ['/about', 'About us', 'basalt'],
-  ['/company', 'For companies', 'cores'],
+  ['/company', 'For companies', 'papers'],
   ['/contact', 'Enquiry', 'capsule'],
 ]
 
@@ -42,7 +42,7 @@ function useShockwaves() {
   useEffect(() => {
     const hit = (e: PointerEvent) => {
       const on = (e.target as Element).closest?.('a, button, label, summary')
-      world.current?.pulse(e.clientX, e.clientY, on ? 1 : 0.35)
+      if (on) world.current?.pulse(e.clientX, e.clientY, 0.8)
     }
     window.addEventListener('pointerdown', hit, { passive: true })
     return () => window.removeEventListener('pointerdown', hit)
@@ -90,7 +90,7 @@ export function Layout() {
                 onPointerEnter={() => open && world.current?.show(shape)} onFocus={() => open && world.current?.show(shape)}>{label}</NavLink>
             ))}
             <div className="nav-foot">
-              {site.phones.map((p) => <a key={p} href={telLink(p)}>{p}</a>)}
+              {site.phones.map((p) => <a key={p.number} href={telLink(p.number)}>{p.number}<small>{p.name}</small></a>)}
               <span>{site.address}</span>
             </div>
           </nav>
@@ -112,7 +112,7 @@ export function Layout() {
             <nav aria-label="Services">{services.map((s) => <Link key={s.slug} to={`/services/${s.slug}`}>{s.name}</Link>)}</nav>
             <nav aria-label="Company">{links.slice(1).map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</nav>
             <address>
-              {site.phones.map((p) => <a key={p} href={telLink(p)}>{p}</a>)}
+              {site.phones.map((p) => <a key={p.number} href={telLink(p.number)}>{p.number}<small>{p.name}</small></a>)}
               <a href={`mailto:${site.email}`}>{site.email}</a>
               <span>{site.address}</span>
               <span>GSTIN {site.gstin}</span>

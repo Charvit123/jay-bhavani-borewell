@@ -38,7 +38,7 @@ export function ServiceDetail() {
         </section>
       )}
       {s.slug === 'soil-testing' && <div className="wrap"><EmbankmentTool /></div>}
-      <section className="wrap beat" data-beat="cores">
+      <section className="wrap beat" data-beat="papers">
         <div className="pair">
           <div><Kinetic>What you receive</Kinetic><ul className="ticks">{s.receive.map((x) => <li key={x} data-in><Icon name="check" />{x}</li>)}</ul></div>
           <div><Kinetic>What we need from you</Kinetic><ul className="ticks">{s.needFromYou.map((x) => <li key={x} data-in>{x}</li>)}</ul></div>

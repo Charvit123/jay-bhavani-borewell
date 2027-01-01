@@ -12,6 +12,8 @@ export const stage = {
   t: 0, vw: 1, vh: 1,
   /** Pointer, -1 to 1 from the middle */
   px: 0, py: 0, pointing: false,
+  /** A finger scrolls the page, so it must not also tilt the world */
+  mouse: false,
   onFrame(f: Frame) { frames.add(f); return () => { frames.delete(f) } },
   onResize(f: () => void) { resizes.add(f); return () => { resizes.delete(f) } },
 }
@@ -31,7 +33,7 @@ function progress() {
 function tick(now: number) {
   const ms = now - last
   last = now
-  const dt = Math.min(0.05, ms / 1000)
+  const dt = Math.min(0.1, ms / 1000)
   stage.t += dt
   progress()
   const range = document.documentElement.scrollHeight - stage.vh
@@ -62,6 +64,7 @@ export function startStage() {
     stage.px = (e.clientX / stage.vw) * 2 - 1
     stage.py = 1 - (e.clientY / stage.vh) * 2
     stage.pointing = true
+    stage.mouse = e.pointerType === 'mouse'
   }
   const leave = () => { stage.pointing = false }
   window.addEventListener('pointermove', move, { passive: true })

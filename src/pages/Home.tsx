@@ -19,6 +19,7 @@ const proof = [
 
 const jobs = [
   ...services.slice(0, 4).map((s) => ({ to: `/services/${s.slug}`, name: s.name, text: s.headline, shape: s.shape, depth: s.facts[0][1] })),
+  ...services.slice(4).map((s) => ({ to: `/services/${s.slug}`, name: s.name, text: s.headline, shape: s.shape, depth: null })),
   { to: '/rental', name: 'Rigs on rent', text: 'Your project. Our machines.', shape: 'rig', depth: null },
 ]
 
@@ -26,7 +27,7 @@ export function Home() {
   return (
     <>
       <Title>Borewells, soil testing and foundation drilling</Title>
-      <section className="hero" data-beat="surface" data-drill="hero">
+      <section className="hero" data-beat="site">
         <div className="wrap hero-in">
           <Kinetic as="h1">Every big project starts below ground.</Kinetic>
           <p className="lead">Borewells, soil investigation and foundation drilling for industry, infrastructure and energy. Based in Rajkot, working across India.</p>
@@ -39,17 +40,20 @@ export function Home() {
         <LightUp>The ground decides what a project costs. We tell you the truth about it before you commit.</LightUp>
       </section>
 
-      <section className="wrap beat" data-beat="cores" data-side="left">
+      <section className="wrap beat" data-beat="papers" data-side="left">
         <ul className="proof">
           {proof.map((p, i) => <li key={p.title} data-in style={{ '--i': i } as CSSProperties}><span className="tick"><Icon name="check" size={26} /></span><h3>{p.title}</h3><p>{p.text}</p></li>)}
         </ul>
       </section>
 
       <section aria-labelledby="work">
-        <h2 id="work" className="wrap jobs-title">What we do</h2>
+        <div className="wrap jobs-title">
+          <h2 id="work">What we do</h2>
+          <p className="lead">Six main services, and eleven smaller ones listed under <Link to="/services#additional">additional services</Link>.</p>
+        </div>
         <ul className="jobs">
           {jobs.map((j, i) => (
-            <li key={j.to} className={i % 2 ? 'beat flip' : 'beat'} data-beat={j.shape} data-side={i % 2 ? 'left' : 'right'}>
+            <li key={j.to} className={i % 2 ? 'beat' : 'beat flip'} data-beat={j.shape} data-side={i % 2 ? 'right' : 'left'}>
               <Link to={j.to} className="wrap job">
                 <Kinetic as="h3">{j.name}</Kinetic>
                 <p className="lead">{j.text}</p>
@@ -58,10 +62,6 @@ export function Home() {
               </Link>
             </li>
           ))}
-        </ul>
-        <ul className="wrap rows">
-          <li><Link to="/services/oil-gas-sites">Oil and gas site services</Link><Icon name="arrow" /></li>
-          <li><Link to="/services#additional">Additional services</Link><Icon name="arrow" /></li>
         </ul>
       </section>
 

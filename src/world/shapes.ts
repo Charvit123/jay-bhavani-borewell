@@ -1,5 +1,6 @@
 import * as THREE from 'three'
-import { indiaMap } from '../data/mapShapes'
+import { indiaMap, toIndia } from '../data/mapShapes'
+import { places, workedIn } from '../data/places'
 import { asset } from '../config/site'
 
 /** Four numbers per point: x, y, z and tint (0 cool, 0.5 white, 1 orange). */
@@ -93,39 +94,80 @@ function mast(x: number, y0: number, y1: number, w: number, steps: number): Part
 
 const ground = (x: number, z: number) => 0.34 * sin(x * 0.9 + z * 0.5) + 0.22 * sin(x * 0.45 - z * 1.1 + 2) + 0.1 * sin(x * 2.3 + z * 1.7)
 
+/** Truck-mounted rig. Its drill string stands at x = rigDrill and the ground is at rigGround. */
+const rigParts = (): Part[] => [
+    { g: box(4.1, 0.2, 0.9, 0, -0.95, 0), tint: 0.1 },
+    { g: box(0.95, 1.15, 1.1, 1.75, -0.3, 0), tint: 0.1, weight: 1.3 },
+    { g: box(0.06, 0.5, 0.9, 2.24, -0.1, 0), tint: 0.5 },
+    { g: box(1.3, 0.75, 0.95, 0.35, -0.45, 0), tint: 0.1 },
+    { g: box(0.7, 0.55, 0.9, -0.85, -0.55, 0), tint: 0.5 },
+    ...[1.6, -0.5, -1.15].flatMap((x) => [wheel(x, -1.25, 0.5, 0.36), wheel(x, -1.25, -0.5, 0.36)]).map((g) => ({ g, tint: 0.5 })),
+    ...mast(-1.95, -1.1, 3, 0.17, 12),
+    { g: box(0.5, 0.45, 0.5, -1.95, 1.6, 0), tint: 1, weight: 2 },
+    { g: rod([-1.95, 2.9, 0], [-1.95, -2.5, 0], 0.05), tint: 0.5, weight: 2 },
+    { g: rod([-1.8, 1, 0], [-0.3, -0.7, 0], 0.045), tint: 0.5 },
+]
+export const rigDrill = -1.95, rigGround = -1.62, rigHead = 1.6
+
 type Maker = (out: Cloud, n: number) => void
 
 const makers: Record<string, Maker> = {
   /** Loose points around the page, for parts where the text should lead */
   dust: (o, n) => field(n, o, 0, (u, v, w) => [(u - 0.5) * 15, (v - 0.5) * 9.5, (w - 0.5) * 9 - 1.5, u * 7 % 1 > 0.9 ? 1 : 0.2]),
 
-  /** Survey of a landscape with a funnel where the auger goes in */
-  surface: (o, n) =>
-    field(n, o, 0, (u, v, w) => {
-      const layer = floor(w * 5)
-      const x = (u - 0.5) * 11
-      const z = (floor(v * 34) / 34 - 0.5) * 8 + (layer ? (w * 50 % 1) * 0.1 : 0)
-      const r = hypot(x, z)
-      const dip = -1.5 * Math.exp(-r * r * 3.2) + 0.42 * Math.exp(-((r - 0.85) ** 2) * 9)
-      return [x, ground(x, z) + dip - 1.55 - layer * 0.42, z, r < 1.15 && !layer ? 1 : 0.1 + 0.25 * (1 - layer / 5)]
-    }),
+  /** The first screen: a block of ground, scanned. A rig stands on it and its hole reaches the water. */
+  site: (o, n) => {
+    const a = floor(n * 0.36), b = floor(n * 0.14), c = floor(n * 0.13), B = 2, D = 2.5
+    const top = (x: number, z: number) => 0.06 + 0.3 * ground(x * 1.3 + 1, z * 1.3) * Math.min(1, hypot(x - 0.1, z) / 1.1)
+    solid(rigParts(), a, o)
+    for (let i = 0; i < a; i++) {
+      o[i * 4] = (o[i * 4] + 1.95) * 0.5 - 0.35
+      o[i * 4 + 1] = (o[i * 4 + 1] + 1.62) * 0.5 + 0.06
+      o[i * 4 + 2] *= 0.5
+    }
+    // The hole and the steel in it
+    field(b, o, a, (u, v, w) => {
+      const y = 0.1 - u * 2.25, k = w < 0.5 ? v * 2 * PI : y * 9 + (v < 0.5 ? 0 : PI), r = w < 0.5 ? 0.045 : 0.13
+      return [cos(k) * r - 0.35, y, sin(k) * r, 1]
+    })
+    // Water at the bottom
+    field(c, o, a + b, (u, v, w) => {
+      const ring = (floor(u * 6) + 1) / 6, k = v * 2 * PI
+      return [cos(k) * ring * 1.45 - 0.2, -2.15 + 0.05 * sin(k * 3 + ring * 9), sin(k) * ring * 1.45, w > 0.75 ? 0.5 : 0.1]
+    })
+    const d = a + b + c
+    field(n - d, o, d, (u, v, w) => {
+      if (w < 0.3) {
+        // Surface, drawn as survey lines
+        const x = (u - 0.5) * 2 * B, z = (floor(v * 22) / 21 - 0.5) * 2 * B
+        return [x, top(x, z), z, 0.22]
+      }
+      // Four walls: the edges of the layers are bright, the ground between them is thin
+      const side = floor(v * 4), t = (v * 4 % 1 - 0.5) * 2 * B
+      const x = side === 0 ? t : side === 1 ? B : side === 2 ? t : -B, z = side === 0 ? B : side === 1 ? t : side === 2 ? -B : t
+      if (w > 0.92) { const e = side * 2 + 1; const cx = e === 1 || e === 3 ? B : -B, cz = e === 1 || e === 7 ? B : -B; return [cx, top(cx, cz) - u * D, cz, 0.5] }
+      const layer = floor(u * 6)
+      const y = layer === 0 ? top(x, z) : top(x, z) * (1 - layer / 6) - (layer / 6) * D + 0.07 * sin(t * 1.9 + layer * 2.1) * (layer < 6 ? 1 : 0)
+      return [x, w < 0.74 ? y : top(x, z) - ((w - 0.74) / 0.18) * D, z, w < 0.74 ? 0.15 + (layer % 2) * 0.25 : 0.05]
+    })
+  },
 
   water: (o, n) => {
     const a = floor(n * 0.22), b = floor(n * 0.4)
     solid([
-      { g: new THREE.CylinderGeometry(0.32, 0.32, 2.6, 20, 1, true).translate(-1.1, -0.95, 0), tint: 0.5 },
-      { g: new THREE.TorusGeometry(0.42, 0.3, 14, 14, PI / 2).rotateZ(PI / 2).translate(-0.68, 0.35, 0), tint: 1 },
-      { g: new THREE.CylinderGeometry(0.44, 0.44, 0.16, 20).translate(-1.1, -0.3, 0), tint: 1, weight: 2 },
+      { g: new THREE.CylinderGeometry(0.32, 0.32, 2.6, 20, 1, true).translate(-1.75, -0.95, 0), tint: 0.5 },
+      { g: new THREE.TorusGeometry(0.42, 0.3, 14, 14, PI / 2).rotateZ(PI / 2).translate(-1.33, 0.35, 0), tint: 1 },
+      { g: new THREE.CylinderGeometry(0.44, 0.44, 0.16, 20).translate(-1.75, -0.3, 0), tint: 1, weight: 2 },
     ], a, o)
     // The jet
     field(b, o, a, (u, v, w) => {
       const t = u ** 0.8, s = 0.24 + t * 0.2, k = v * 2 * PI, r = s * sqrt(w)
-      return [-0.62 + t * 2.1, 0.77 + t * 0.55 - t * t * 3.3 + cos(k) * r, sin(k) * r, w > 0.93 ? 0.5 : 0]
+      return [-1.27 + t * 1.75, 0.77 + t * 0.55 - t * t * 3.3 + cos(k) * r, sin(k) * r, w > 0.93 ? 0.5 : 0]
     })
     // Rings in the pool
     field(n - a - b, o, a + b, (u, v, w) => {
-      const ring = floor(u * 9) / 9, r = 0.15 + ring * 2.6, k = v * 2 * PI
-      return [1.4 + cos(k) * r, -2.05 + 0.1 * sin(ring * 20) * (1 - ring) + (w > 0.9 ? (w - 0.9) * 7 * (1 - ring) : 0), sin(k) * r * 0.8, w > 0.9 ? 0.5 : 0.05]
+      const ring = floor(u * 9) / 9, r = 0.15 + ring * 2, k = v * 2 * PI
+      return [0.4 + cos(k) * r, -2.05 + 0.1 * sin(ring * 20) * (1 - ring) + (w > 0.9 ? (w - 0.9) * 7 * (1 - ring) : 0), sin(k) * r * 0.8, w > 0.9 ? 0.5 : 0.05]
     })
   },
 
@@ -180,18 +222,7 @@ const makers: Record<string, Maker> = {
 
   rig: (o, n) => {
     const a = floor(n * 0.94)
-    solid([
-      { g: box(4.1, 0.2, 0.9, 0, -0.95, 0), tint: 0.1 },
-      { g: box(0.95, 1.15, 1.1, 1.75, -0.3, 0), tint: 0.1, weight: 1.3 },
-      { g: box(0.06, 0.5, 0.9, 2.24, -0.1, 0), tint: 0.5 },
-      { g: box(1.3, 0.75, 0.95, 0.35, -0.45, 0), tint: 0.1 },
-      { g: box(0.7, 0.55, 0.9, -0.85, -0.55, 0), tint: 0.5 },
-      ...[1.6, -0.5, -1.15].flatMap((x) => [wheel(x, -1.25, 0.5, 0.36), wheel(x, -1.25, -0.5, 0.36)]).map((g) => ({ g, tint: 0.5 })),
-      ...mast(-1.95, -1.1, 3, 0.17, 12),
-      { g: box(0.5, 0.45, 0.5, -1.95, 1.6, 0), tint: 1, weight: 2 },
-      { g: rod([-1.95, 2.9, 0], [-1.95, -2.5, 0], 0.05), tint: 0.5, weight: 2 },
-      { g: rod([-1.8, 1, 0], [-0.3, -0.7, 0], 0.045), tint: 0.5 },
-    ], a, o)
+    solid(rigParts(), a, o)
     field(n - a, o, a, (u, v) => [(u - 0.5) * 6, -1.62 - (v > 0.7 ? 0.03 : 0), (v - 0.5) * 2.6, 0.2])
   },
 
@@ -226,21 +257,34 @@ const makers: Record<string, Maker> = {
     solid(parts, n, o, 0, 0.72)
   },
 
-  /** Cores laid out in trays: a record of every metre */
-  cores: (o, n) => {
-    const parts: Part[] = []
-    for (let i = 0; i < 7; i++) {
-      const z = (i - 3) * 0.62
-      let x = -2.4
-      for (let k = 0; x < 2.3; k++) {
-        const len = 0.35 + 0.6 * Math.abs(sin(i * 3.1 + k * 1.7))
-        parts.push({ g: new THREE.CylinderGeometry(0.22, 0.22, len - 0.05, 14).rotateZ(PI / 2).translate(x + len / 2, 0, z), tint: (i * 5 + k) % 6 === 0 ? 1 : ((i + k) % 3) * 0.14 })
-        x += len
-      }
-      parts.push({ g: box(5.2, 0.03, 0.04, 0, -0.24, z + 0.31), tint: 0.5 })
+  /** Registration papers with a seal and a tick: everything can be checked */
+  papers: (o, n) => {
+    const a = floor(n * 0.66), parts: Part[] = []
+    const sheet = (x: number, y: number, z: number, turn: number, front: boolean) => {
+      const put = (g: THREE.BufferGeometry, tint: number, weight: number) => parts.push({ g: g.rotateZ(turn).translate(x, y, z), tint, weight })
+      for (const e of [-1, 1]) put(box(0.05, 3.7, 0.03, e * 1.35, 0, 0), 0.45, front ? 2.2 : 1.1)
+      for (const e of [-1, 1]) put(box(2.7, 0.05, 0.03, 0, e * 1.85, 0), 0.45, front ? 2.2 : 1.1)
+      if (!front) return
+      put(box(1.1, 0.2, 0.02, -0.5, 1.4, 0), 1, 2.4)
+      ;[2.1, 1.8, 2.1, 1.5, 1.9].forEach((w, i) => put(box(w, 0.07, 0.02, w / 2 - 1.05, 0.95 - i * 0.34, 0), 0.1, 1.6))
     }
-    for (const p of parts) p.g.rotateX(0.75)
-    solid(parts, n, o)
+    sheet(-0.1, 0.25, -0.7, 0.2, false)
+    sheet(-0.3, 0.2, -0.35, 0.09, false)
+    sheet(-0.5, 0.1, 0, -0.03, true)
+    solid(parts, a, o, 0, 0.35)
+    // The seal stands in front, with a thick tick
+    const X = 1.05, Y = -1.15
+    field(n - a, o, a, (u, v, w) => {
+      const k = v * 2 * PI
+      if (w < 0.36) {
+        const len = u * 1.33, first = len < 0.42, t = first ? len / 0.42 : (len - 0.42) / 0.91
+        const x = first ? -0.46 + t * 0.3 : -0.16 + t * 0.62, y = first ? 0.02 - t * 0.3 : -0.28 + t * 0.66
+        return [X + x + (v - 0.5) * 0.17, Y + y + (w / 0.36 - 0.5) * 0.17, 0.62, 0.5]
+      }
+      const teeth = 1.02 + 0.06 * Math.abs(sin(k * 9))
+      const r = w < 0.66 ? teeth : w < 0.82 ? 0.84 : 0.84 * sqrt(u)
+      return [X + cos(k) * r, Y + sin(k) * r, 0.5 + (u - 0.5) * 0.08, 1]
+    })
   },
 
   /** Points along a double spiral, the path of an auger */
@@ -284,23 +328,41 @@ const makers: Record<string, Maker> = {
     }),
 
   india: (o, n) => {
-    const scale = 5.6 / indiaMap.height
-    const pts = fromPicture(n, indiaMap.width, indiaMap.height, 3, (c) => {
+    const a = floor(n * (workedIn.length ? 0.96 : 0.985))
+    const pts = fromPicture(a, indiaMap.width, indiaMap.height, 2, (c) => {
+      const parts = [new Path2D(indiaMap.rest), new Path2D(indiaMap.home)]
       c.fillStyle = c.strokeStyle = '#00f'
-      const rest = new Path2D(indiaMap.rest), home = new Path2D(indiaMap.home)
-      c.globalAlpha = 0.3; c.fill(rest); c.globalAlpha = 1; c.lineWidth = 1; c.stroke(rest)
-      c.fillStyle = c.strokeStyle = '#f00'
-      c.fill(home); c.lineWidth = 1.4; c.stroke(home)
+      c.lineWidth = 3
+      parts.forEach((p) => c.stroke(p))
+      // Leaves only the outer half of the line, so no state border shows
+      c.globalCompositeOperation = 'destination-out'
+      parts.forEach((p) => { c.fill(p); c.lineWidth = 0.6; c.stroke(p) })
+      c.globalCompositeOperation = 'destination-over'
+      c.globalAlpha = 0.2
+      parts.forEach((p) => c.fill(p))
     })
-    pts.forEach(([x, y, red, w], i) => o.set([(x - indiaMap.width / 2) * scale, -(y - indiaMap.height / 2) * scale, red ? 0.1 + w * 0.22 : (w - 0.5) * 0.1, red ? 1 : 0.06], i * 4))
+    pts.forEach(([x, y, , w], i) => o.set([(x - indiaMap.width / 2) * mapScale, -(y - indiaMap.height / 2) * mapScale, (w - 0.5) * 0.1, 0.06], i * 4))
+    // The base, and every place in workedIn
+    const at = ['Rajkot', ...workedIn.filter((name) => name !== 'Rajkot')].map((name) => onMap(...places[name]))
+    field(n - a, o, a, (u, v, w) => {
+      const first = at.length === 1 || w < 0.6, [x, y] = first ? at[0] : at[1 + floor(u * 997 % 1 * (at.length - 1))]
+      const k = v * 2 * PI, r = (first ? 0.1 : 0.05) * sqrt(u)
+      return [x + cos(k) * r, y + sin(k) * r, 0.05, 1]
+    })
   },
+}
+
+const mapScale = 5.6 / indiaMap.height
+/** Longitude and latitude to a point on the india shape */
+export const onMap = (lon: number, lat: number): [number, number] => {
+  const p = toIndia(lon, lat)
+  return [(p.x - indiaMap.width / 2) * mapScale, -(p.y - indiaMap.height / 2) * mapScale]
 }
 
 /** Picks points from a drawing. More opaque pixels get more points. */
 function fromPicture(n: number, w: number, h: number, zoom: number, draw: (c: CanvasRenderingContext2D) => void) {
-  const canvas = document.createElement('canvas')
-  canvas.width = w * zoom; canvas.height = h * zoom
-  const c = canvas.getContext('2d', { willReadFrequently: true })!
+  const canvas = typeof OffscreenCanvas === 'undefined' ? Object.assign(document.createElement('canvas'), { width: w * zoom, height: h * zoom }) : new OffscreenCanvas(w * zoom, h * zoom)
+  const c = canvas.getContext('2d', { willReadFrequently: true }) as CanvasRenderingContext2D
   c.scale(zoom, zoom)
   draw(c)
   const { data } = c.getImageData(0, 0, canvas.width, canvas.height)
@@ -324,6 +386,20 @@ export function shape(name: string, n: number): Cloud {
     cache.set(name, c)
   }
   return c
+}
+
+/** Has every shape built in the background, the ones of this page first. */
+export function prepare(names: string[], n: number) {
+  const todo = [...new Set([...names, ...Object.keys(makers)])].filter((name) => makers[name])
+  try {
+    const worker = new Worker(new URL('./shapes.worker.ts', import.meta.url), { type: 'module' })
+    let left = todo.length
+    worker.onmessage = (e: MessageEvent<{ name: string; cloud: Cloud }>) => {
+      if (!cache.has(e.data.name)) cache.set(e.data.name, e.data.cloud)
+      if (--left === 0) worker.terminate()
+    }
+    worker.postMessage({ names: todo, n })
+  } catch { /* Old browser: each shape is built when it is first needed */ }
 }
 
 /** Mixes the order, so that points do not travel in blocks. */

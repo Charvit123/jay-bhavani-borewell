@@ -41,7 +41,7 @@ export function About() {
         </section>
       ))}
       <div className="wrap"><Record /><Photos /></div>
-      <section className="wrap beat" data-beat="cores" data-side="left">
+      <section className="wrap beat" data-beat="papers" data-side="left">
         <div className="half right">
           <Kinetic>What you can hold us to</Kinetic>
           <ul className="promises">{promises.map((p, i) => <li key={p.title} data-in style={{ '--i': i } as CSSProperties}><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>

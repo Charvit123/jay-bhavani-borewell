@@ -171,8 +171,8 @@ function EnquiryForm({ service, pick }: { service: string | null; pick: string |
         <div className="copy"><button type="button" className="plain" onClick={copy}>{copied ? <><Icon name="check" />{copied}</> : 'Copy message'}</button><span className="sr" role="status">{copied}</span></div>
         <h2>Or talk to us</h2>
         <div className="ways">
-          {site.phones.map((p) => <a key={p} href={telLink(p)}><Icon name="phone" /><span>{p}</span><b>Call</b></a>)}
-          <a href={`mailto:${site.email}`}><Icon name="mail" /><span>{site.email}</span><b>Email</b></a>
+          {site.phones.map((p) => <a key={p.number} href={telLink(p.number)}><Icon name="phone" /><span><strong>{p.name}</strong>{p.number}</span><b>Call</b></a>)}
+          <a href={`mailto:${site.email}`}><Icon name="mail" /><span><strong>Email</strong>{site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}</span><b>Write</b></a>
         </div>
         <p>{site.address}</p>
       </aside>

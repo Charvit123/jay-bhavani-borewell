@@ -28,6 +28,12 @@ export interface Morph { a: string; b: string; m: number }
  * by finishing the current move first and then starting a new one.
  */
 export function stepMorph(s: Morph, want: { a: string; b: string; mix: number }, dt: number): Morph {
+  // Two neighbours with the same shape: nothing has to fly
+  if (want.a === want.b) {
+    if (s.a === want.a && (s.m < 0.02 || s.b === s.a)) return { a: s.a, b: s.a, m: 0 }
+    if (s.b === want.a && s.m > 0.98) return { a: s.b, b: s.b, m: 0 }
+    want = { ...want, mix: 0 }
+  }
   const near = (to: number, rate: number) => {
     const m = s.m + (to - s.m) * (1 - Math.exp(-rate * dt))
     return Math.abs(to - m) < 0.004 ? to : m
@@ -43,4 +49,10 @@ export function stepMorph(s: Morph, want: { a: string; b: string; mix: number },
   if (at === want.b) return { a: want.a, b: want.b, m: 1 }
   const next = want.mix < 0.5 ? want.a : want.b
   return s.a === at && s.b === next ? { ...s, m: near(1, 4) } : { a: at, b: next, m: Math.min(0.03, dt * 2) + 0.02 }
+}
+
+/** Angle between two angles, along the shorter way round. */
+export function turn(a: number, b: number, k: number) {
+  const tau = Math.PI * 2
+  return a + ((((b - a) % tau) + tau * 1.5) % tau - Math.PI) * k
 }

@@ -19,11 +19,14 @@ function sheet(nu: number, nv: number, f: (u: number, v: number) => [number, num
 const LENGTH = 11
 
 /** The auger. Its tip is at the origin and it points down. */
-export function makeAuger(phone: boolean) {
+export function makeAuger() {
   const spin = new THREE.Group()
-  const steel = new THREE.MeshStandardMaterial({ color: '#c9d6da', metalness: 1, roughness: 0.2, side: THREE.DoubleSide })
-  const edge = new THREE.MeshStandardMaterial({ color: '#ff8a1f', metalness: 0.5, roughness: 0.3, emissive: '#ff6a00', emissiveIntensity: 0.55, side: THREE.DoubleSide })
-  const turns = 13, R = 0.62, seg = phone ? 260 : 460
+  /** Hides the steel above the head of the rig */
+  const cut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 99)
+  const clippingPlanes = [cut]
+  const steel = new THREE.MeshStandardMaterial({ color: '#c9d6da', metalness: 1, roughness: 0.24, side: THREE.DoubleSide, clippingPlanes })
+  const edge = new THREE.MeshStandardMaterial({ color: '#ff8a1f', metalness: 0.5, roughness: 0.3, emissive: '#ff6a00', emissiveIntensity: 0.55, side: THREE.DoubleSide, clippingPlanes })
+  const turns = 17, R = 0.42, seg = 460
   const radius = (y: number) => R * Math.min(1, 0.3 + y * 0.75)
   const flight = (off: number, r0: number, r1: number) =>
     sheet(seg, 3, (u, v) => {
@@ -31,22 +34,22 @@ export function makeAuger(phone: boolean) {
       const rr = r0 + (radius(y) * r1 - r0) * v
       return [Math.cos(k) * rr, y + off - v * 0.05, Math.sin(k) * rr]
     })
-  spin.add(new THREE.Mesh(flight(0, 0.1, 1), steel), new THREE.Mesh(flight(-0.07, 0.1, 1), steel))
+  spin.add(new THREE.Mesh(flight(0, 0.08, 1), steel), new THREE.Mesh(flight(-0.06, 0.08, 1), steel))
   // The outer lip, worn bright
   spin.add(new THREE.Mesh(sheet(seg, 2, (u, v) => {
     const y = 0.18 + u * (LENGTH - 0.2), k = u * turns * 2 * Math.PI, rr = radius(y) * 1.012
     return [Math.cos(k) * rr, y - 0.05 - v * 0.075, Math.sin(k) * rr]
   }), edge))
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, LENGTH, 24).translate(0, LENGTH / 2 + 0.15, 0), steel)
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.6, 20).rotateX(Math.PI).translate(0, 0, 0), edge)
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, LENGTH, 32).translate(0, LENGTH / 2 + 0.15, 0), steel)
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.5, 24).rotateX(Math.PI).translate(0, 0, 0), edge)
   spin.add(shaft, tip)
   for (let i = 0; i < 4; i++) {
     const k = (i * Math.PI) / 2
-    spin.add(new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.22, 8).rotateX(Math.PI).translate(Math.cos(k) * 0.2, 0.16, Math.sin(k) * 0.2), edge))
+    spin.add(new THREE.Mesh(new THREE.ConeGeometry(0.045, 0.2, 10).rotateX(Math.PI).translate(Math.cos(k) * 0.16, 0.14, Math.sin(k) * 0.16), edge))
   }
   const tilt = new THREE.Group()
   tilt.add(spin)
-  return { tilt, spin }
+  return { tilt, spin, cut }
 }
 
 /** Soft studio light for the steel: a cool sky, a warm strip and a white strip. */
@@ -130,7 +133,7 @@ const coreFragment = /* glsl */ `
     c += mix(uA, vec3(1.0), 0.35) * line * (uKind > 2.5 ? mix(0.25, 1.1, uOn) : 0.5);
     c += uA * rim * mix(0.5, 1.5, uOn);
     // The wall of the hole glows where the auger works
-    c += vec3(1.0, 0.45, 0.08) * smoothstep(0.95, 0.6, rad) * uOn * 0.9;
+    c += vec3(1.0, 0.45, 0.08) * smoothstep(0.78, 0.46, rad) * uOn * 0.9;
     gl_FragColor = vec4(c, 1.0);
     #include <colorspace_fragment>
   }`
@@ -140,7 +143,7 @@ const wave = (k: number, r: number, i: number) => (i === 0 ? 0.1 : 0.14) * r * 0
 /** A stylised core of the earth with a wedge cut out, so the hole can be seen. */
 export function makeCore() {
   const group = new THREE.Group()
-  const R = 2.15, r0 = 0.72, from = Math.PI * 0.5 + 0.72, sweep = Math.PI * 2 - 1.44
+  const R = 2.3, r0 = 0.52, from = Math.PI * 0.5 + 0.72, sweep = Math.PI * 2 - 1.44
   const slabs = layers.map((l, i) => {
     const P = (k: number, r: number, down: number): [number, number, number] => {
       const a = from + k * sweep

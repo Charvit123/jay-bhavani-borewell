@@ -9,6 +9,3 @@ export const places: Record<string, [number, number]> = {
  * for example ['Morbi', 'Indore']. Each becomes a dot on the map.
  */
 export const workedIn: string[] = []
-
-/** Stand-in dots, shown only in review mode while workedIn is empty. */
-export const sampleDots = ['Ahmedabad', 'Bhavnagar', 'Bhuj', 'Jamnagar', 'Mehsana', 'Surat', 'Vadodara', 'Bhopal', 'Gwalior', 'Indore', 'Jabalpur', 'Ratlam', 'Sagar', 'Satna']

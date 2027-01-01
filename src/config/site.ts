@@ -10,7 +10,10 @@ export const site = {
 
   /** Shown in page titles and WhatsApp messages. Change it here and in index.html. */
   companyName: 'Jay Bhavani Borewell',
-  phones: ['+91 98984 18818', '+91 63555 20735'],
+  phones: [
+    { name: 'Bhavin Chavda', number: '+91 98984 18818' },
+    { name: 'Jaydip Vadher', number: '+91 63555 20735' },
+  ],
   /** WhatsApp number: digits only, with country code. */
   whatsapp: '919898418818',
   email: 'bhavinchavda096@gmail.com',
