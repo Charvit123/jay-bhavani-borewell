@@ -49,7 +49,7 @@ export function Rental() {
           ))}
         </ul>
       </section>
-      <section className="wrap beat" data-beat="soil">
+      <section className="wrap beat" data-beat="soil" data-quiet>
         <div>
           <Kinetic>Field test sets</Kinetic>
           <ul className="picks">{testSets.map((t) => <li key={t.slug}><Pick slug={t.slug} picks={picks} toggle={toggle}><b>{t.name}</b>{t.text}</Pick></li>)}</ul>

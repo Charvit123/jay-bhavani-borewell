@@ -412,10 +412,11 @@ html:has(.launch[open]) { overflow: hidden; }
 .credit { padding-bottom: 2rem; font-size: 1rem; color: var(--dim); }
 
 /* Footer: the water table */
-.foot { padding-block: 24svh 1.5rem; text-shadow: 0 0 18px var(--bg); }
-.foot-cta { display: grid; gap: 2rem; justify-items: start; padding-bottom: 5rem; }
+.foot { padding-top: 24svh; }
+.foot-cta { display: grid; gap: 2rem; justify-items: start; padding-bottom: 30svh; text-shadow: 0 0 18px var(--bg); }
+.foot-base { background: color-mix(in srgb, var(--bg) 96%, transparent); border-top: 1px solid color-mix(in srgb, var(--cool) 45%, transparent); padding-block: 2.6rem 1.5rem; }
 .foot-cta .kin { font-size: clamp(2.8rem, 7vw, 7rem); max-width: 12em; }
-.foot-in { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 1.5rem; padding-top: 2.2rem; }
+.foot-in { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 1.5rem; }
 .foot-in .brand, .foot address { grid-column: 1 / -1; }
 .foot nav:not(.nav), .foot address { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; font-style: normal; overflow-wrap: anywhere; }
 .foot nav a, .foot address a { text-decoration: none; padding-block: 0.38rem; transition: font-stretch 0.5s var(--out), color 0.2s; }
@@ -448,6 +449,12 @@ html:has(.launch[open]) { overflow: hidden; }
 @media (min-width: 900px) and (min-aspect-ratio: 95/100) {
   :root { --top: 84px; }
   .logo img { height: 56px; }
+  h1, h1.kin { font-size: clamp(3.2rem, 4.7vw, 5rem); }
+  /* The statement keeps to the left half, the ground to the right */
+  .light { font-size: clamp(2.4rem, 3.3vw, 3.5rem); line-height: 1.08; max-width: 47%; }
+  .foot-cta .kin { font-size: clamp(3rem, 4.4vw, 4.8rem); }
+  /* Stands in the right half, because the shapes before and after it are on the left */
+  .jobs-title > * { margin-left: 53%; }
   .hero { justify-content: center; }
   .hero-in { padding: calc(var(--top) + 1rem) 44% 5rem 0; }
   .hero.page .hero-in { padding-bottom: 2rem; }
@@ -458,12 +465,21 @@ html:has(.launch[open]) { overflow: hidden; }
   .beat.tall { min-height: 125svh; }
   .half { width: 47%; }
   .half.right, .proof { margin-left: 53%; width: 47%; }
-  .flip .job { padding-left: 47%; }
-  .job .kin { font-size: clamp(4rem, 7.2vw, 8rem); }
+  .flip .job { padding-left: calc(min(1400px, 100vw - 2.5rem) * 0.53); }
+  .job .kin { font-size: clamp(3.6rem, 5.4vw, 6rem); }
   .pair { grid-template-columns: 1fr 1fr; gap: 6rem; }
   /* Text and film stay in the left column, the right one belongs to the shape */
-  .svc li, .spots > li { min-height: 100svh; padding-block: 12svh; display: grid; align-items: center; }
-  .svc li > a { gap: 2rem; padding-right: 53%; }
+  .svc li, .spots > li { min-height: 100svh; padding-block: calc(var(--top) + 1rem) 9svh; display: grid; align-items: center; }
+  .svc li > a { --col: calc(54vw - (100vw - min(1400px, 100vw - 2.5rem)) / 2); gap: 1.8rem; grid-template-columns: var(--col); }
+  .svc .kin { font-size: clamp(3rem, 4vw, 4.6rem); }
+  .svc p { font-size: 1.4rem; max-width: 46ch; }
+  .svc-row { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .svc .mini { gap: 0.7rem 2.6rem; }
+  .svc .mini dt { font-size: 1.1rem; }
+  .svc .mini dd { font-size: 1.35rem; }
+  .svc .go { font-size: 1.45rem; }
+  .svc .clip { aspect-ratio: 16 / 9; }
+  .svc .film { --open: clamp(0, (var(--p, 0) - 0.06) * 6, 1); }
   .spot { width: 50%; padding: 2.6rem 2.8rem 2.8rem; }
   .spot ul { grid-template-columns: 1fr 1fr; }
   

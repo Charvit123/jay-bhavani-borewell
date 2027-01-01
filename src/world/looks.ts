@@ -32,7 +32,7 @@ export const looks: Record<string, Look> = {
   mine: { low: '#1d0c14', high: '#5c2138', cool: '#ff9fa8', turn: 0.12, pitch: 0.62, size: 0.84, small: 0.9 },
   rig: { ...night, yaw: 0.45, swing: 0.3, pitch: 0.08, size: 0.94, small: 0.74 },
   oil: { low: '#0d1513', high: '#234a3c', cool: '#8fe6b8', turn: 0.14, pitch: 0.1, size: 0.84, small: 0.92 },
-  strata: { ...umber, yaw: 0.3, swing: 0.25, pitch: 0.3 },
+  strata: { ...umber, yaw: 0.3, swing: 0.25, pitch: 0.3, size: 0.62 },
   basalt: { ...rock, turn: 0.1, pitch: 0.38 },
   papers: { low: '#04191c', high: '#0d4a4a', cool: '#7fe9dc', yaw: -0.16, swing: 0.16, pitch: 0.02, small: 0.95, scan: [2.4, -2.6] },
   spiral: { ...rock, turn: 0.5, pitch: 0.1 },

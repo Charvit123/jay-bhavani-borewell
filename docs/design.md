@@ -55,3 +55,8 @@ The whole site is one place, not a set of pages. A single 3D world sits behind e
 - A finger does not tilt the world. Only the mouse does, and only a little.
 - A shape is alone on the screen first. Text comes next, then the film. On wide screens text and film keep to the left column and the shape keeps to the right.
 - WhatsApp opens only after the message animation has ended.
+
+## Rules for wide screens
+
+- Text never lies over a bright shape. It keeps to the other half, or the section has `data-quiet`, which dims the shape.
+- The links in the footer stand on a solid plate.

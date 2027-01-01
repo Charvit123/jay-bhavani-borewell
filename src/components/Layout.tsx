@@ -107,6 +107,9 @@ export function Layout() {
               <Btn to="/contact">Start an enquiry</Btn>
             </div>
           )}
+        </div>
+        {/* A solid plate, so that no point of light runs behind the links */}
+        <div className="foot-base"><div className="wrap">
           <div className="foot-in">
             <Link to="/" className="brand"><Logo kind="light" /></Link>
             <nav aria-label="Services">{services.map((s) => <Link key={s.slug} to={`/services/${s.slug}`}>{s.name}</Link>)}</nav>
@@ -122,7 +125,7 @@ export function Layout() {
             <p>The moving scenes on this site are 3D visualisations, not photographs of our sites.</p>
             <MotionButton className="text-btn" text />
           </div>
-        </div>
+        </div></div>
       </footer>
       {!enquiry && <WhatsAppShortcut />}
       <Offline />

@@ -96,13 +96,13 @@ export async function createWorld(canvas: HTMLCanvasElement) {
   }
 
   // What the page asks for
-  let beats: (Beat & { side: number; rig: boolean; fit: number })[] = []
+  let beats: (Beat & { side: number; rig: boolean; quiet: boolean; fit: number })[] = []
   let coreEl: HTMLElement | null = null, pin: HTMLElement | null = null
   let override: string | null = null
   const measure = () => {
     beats = [...document.querySelectorAll<HTMLElement>('[data-beat]')].map((el) => {
       const r = el.getBoundingClientRect()
-      return { shape: el.dataset.beat!, top: r.top + window.scrollY, bottom: r.bottom + window.scrollY, side: el.dataset.side === 'left' ? -1 : 1, rig: 'rig' in el.dataset, fit: Number(el.dataset.fit ?? 1) }
+      return { shape: el.dataset.beat!, top: r.top + window.scrollY, bottom: r.bottom + window.scrollY, side: el.dataset.side === 'left' ? -1 : 1, rig: 'rig' in el.dataset, quiet: 'quiet' in el.dataset, fit: Number(el.dataset.fit ?? 1) }
     })
     coreEl = document.querySelector('[data-core]')
     pin = document.querySelector('[data-pin]')
@@ -249,8 +249,10 @@ export async function createWorld(canvas: HTMLCanvasElement) {
     }
     // On phones the text slides over the shape, so the shape steps back
     const over = (b: typeof A, l: typeof main) => (view.narrow && !l.wide && b && !b.rig && !override ? clamp((y - b.top) / (stage.vh * 0.36)) : 0)
-    const alpha = (b: typeof A, l: typeof main, name: string) => (b?.rig ? 0.9 : solid && name !== 'jet' ? 0.5 : l.wide ? 0.75 : 0.95 - over(b, l) * 0.86)
-    uni.uAlpha.value += (mixed(alpha(A, pa.l, want.a), alpha(B, pb.l, want.b)) - uni.uAlpha.value) * (still ? 1 : ease(5, dt))
+    const alpha = (b: typeof A, l: typeof main, name: string) => (b?.quiet && !override ? 0.08 : b?.rig ? 0.9 : solid && name !== 'jet' ? 0.5 : l.wide ? 0.75 : 0.95 - over(b, l) * 0.86)
+    // There the next shape also waits for the text before it to pass
+    const leaving = alpha(A, pa.l, want.a), lit = view.narrow && !fixed ? clamp(k * 2 - 1) : k
+    uni.uAlpha.value += (leaving + (alpha(B, pb.l, want.b) - leaving) * lit - uni.uAlpha.value) * (still ? 1 : ease(5, dt))
 
     // The name beside the base is page text, so it has to follow the point in the world
     if (pin) {

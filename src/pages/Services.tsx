@@ -28,13 +28,15 @@ export function Services() {
       </header>
       <ul className="svc">
         {services.slice(0, 4).map((s) => (
-          <li key={s.slug} data-beat={s.shape} data-fit="0.9">
+          <li key={s.slug} data-beat={s.shape} data-fit="0.86">
             <Link to={`/services/${s.slug}`} className="wrap">
               <div className="svc-text">
                 <Kinetic>{s.name}</Kinetic>
                 <p>{s.summary}</p>
-                <dl className="mini">{s.facts.slice(0, 2).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-                <span className="go">Open<Icon name="arrow" /></span>
+                <div className="svc-row">
+                  <dl className="mini">{s.facts.slice(0, 2).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                  <span className="go">Open<Icon name="arrow" /></span>
+                </div>
               </div>
               <Film name={s.clip} label={s.clipText} />
             </Link>
@@ -55,7 +57,7 @@ export function Services() {
           </li>
         ))}
       </ul>
-      <section className="wrap beat" id="additional" data-beat="strata">
+      <section className="wrap beat" id="additional" data-beat="strata" data-quiet>
         <Kinetic>Additional services</Kinetic>
         <p className="lead">Smaller jobs, alone or beside a bigger project. Pick all that you need and send one enquiry.</p>
         <ul className="picks">
