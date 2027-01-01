@@ -14,6 +14,9 @@ for page in services rental projects about company contact; do cp index.html "$p
 mkdir -p services
 for slug in $(grep -oP "^    slug: '\K[^']+" ../src/data/services.ts); do cp index.html "services/$slug.html"; done
 cp index.html 404.html
+
+# These stay in the project but the pages no longer use them.
+rm -f video/hero.mp4 video/hero-tall.* images/strata*.webp logo.svg logo-full.svg
 touch .nojekyll
 
 # The branch holds only the newest build, so it is replaced each time.

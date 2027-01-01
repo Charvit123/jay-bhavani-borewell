@@ -13,5 +13,9 @@ export const useMotion = () => useSyncExternalStore(subscribe, () => on, () => t
 
 export function toggleMotion() {
   on = !on
+  document.documentElement.classList.toggle('still', !on)
   listeners.forEach((f) => f())
 }
+
+export const motionOn = () => on
+export const onMotion = (f: () => void) => subscribe(f)

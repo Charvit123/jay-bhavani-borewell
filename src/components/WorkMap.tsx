@@ -1,5 +1,5 @@
 import { site } from '../config/site'
-import { indiaMap, regionMap, toMap } from '../data/mapShapes'
+import { regionMap, toMap } from '../data/mapShapes'
 import { places, sampleDots, workedIn } from '../data/places'
 
 const base = toMap(...places.Rajkot)
@@ -8,7 +8,7 @@ export function WorkMap() {
   const sample = workedIn.length === 0 && site.reviewMode
   const dots = (sample ? sampleDots : workedIn).filter((n) => places[n] && n !== 'Rajkot')
   return (
-    <figure className="map">
+    <figure className="map" data-in>
       <svg viewBox={`-14 -14 ${regionMap.width + 28} ${regionMap.height + 28}`} role="img" aria-label={`Map of Gujarat and Madhya Pradesh with our base in Rajkot${!sample && dots.length ? ` and work in ${dots.join(', ')}` : ''}`}>
         <path className="st guj" d={regionMap.gujarat} />
         <path className="st mp" d={regionMap.madhyaPradesh} />
@@ -24,6 +24,7 @@ export function WorkMap() {
           )
         })}
         <g transform={`translate(${base.x} ${base.y})`}>
+          {[0, 1, 2].map((i) => <circle key={i} className="sonar" r="420" style={{ animationDelay: `${i * 2}s` }} />)}
           <path className="pin" d="M0 0c-9-10-15-17-15-25a15 15 0 0 1 30 0C15-17 9-10 0 0Z" /><circle cy="-25" r="5.5" fill="#fff" />
           <text className="pin-name" y="26">Rajkot</text>
         </g>
@@ -33,13 +34,5 @@ export function WorkMap() {
         <p className="map-key"><span><i className="k-pin" />Our base</span>{dots.length > 0 && <span><i className="k-dot" />Where we have worked</span>}</p>
       </figcaption>
     </figure>
-  )
-}
-
-export function IndiaMap() {
-  return (
-    <svg className="india" viewBox={`0 0 ${indiaMap.width} ${indiaMap.height}`} role="img" aria-label="Map of India with Gujarat and Madhya Pradesh highlighted">
-      <path className="in-rest" d={indiaMap.rest} /><path className="in-home" d={indiaMap.home} />
-    </svg>
   )
 }

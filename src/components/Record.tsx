@@ -5,7 +5,7 @@ export function Record() {
   const shown = record.filter((r) => r.value || site.reviewMode)
   if (!shown.length) return null
   return (
-    <dl className="record">
+    <dl className="record" data-in>
       {shown.map((r) => <div key={r.label} className={r.value ? undefined : 'todo'}><dt>{r.label}</dt><dd>{r.value ?? 'Your number'}</dd></div>)}
     </dl>
   )

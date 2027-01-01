@@ -1,15 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { asset } from '../config/site'
 import type { Clip as Name } from '../data/services'
 import { toggleMotion, useMotion } from '../lib/motion'
 
-const phone = () => window.matchMedia('(max-width: 760px) and (orientation: portrait)').matches
-
-/** Looping 3D scene. Loads near the viewport and pauses off screen. The hero has its own tall version for phones. */
-export function Clip({ name, label, eager = false }: { name: Name; label: string; eager?: boolean }) {
+/** Looping film. Loads near the viewport and pauses off screen. */
+function Clip({ name, label }: { name: Name; label: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const motion = useMotion()
-  const [file] = useState(() => (name === 'hero' && phone() ? 'hero-tall' : name))
 
   useEffect(() => {
     const v = ref.current
@@ -32,10 +29,14 @@ export function Clip({ name, label, eager = false }: { name: Name; label: string
 
   return (
     <div className={`clip clip-${name}${motion ? '' : ' still'}`}>
-      <video ref={ref} src={asset(`/video/${file}.mp4`)} poster={asset(`/video/${file}.jpg`)} preload={eager ? 'auto' : 'none'} muted loop playsInline aria-label={label} />
-      {eager && <MotionButton className="clip-btn" />}
+      <video ref={ref} src={asset(`/video/${name}.mp4`)} poster={asset(`/video/${name}.jpg`)} preload="none" muted loop playsInline aria-label={label} />
     </div>
   )
+}
+
+/** A film that opens from a slit, like a scanner passing over it. */
+export function Film({ name, label }: { name: Name; label: string }) {
+  return <div className="film" data-p><div className="film-in"><Clip name={name} label={label} /></div><i className="film-line" /></div>
 }
 
 export function MotionButton({ className, text = false }: { className: string; text?: boolean }) {

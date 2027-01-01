@@ -1,7 +1,10 @@
-import { Link, useParams } from 'react-router-dom'
-import { Clip } from '../components/Clip'
+import type { CSSProperties } from 'react'
+import { useParams } from 'react-router-dom'
+import { Btn } from '../components/Btn'
+import { Film } from '../components/Clip'
 import { EmbankmentTool } from '../components/EmbankmentTool'
 import { Icon } from '../components/Icon'
+import { Kinetic } from '../components/Kinetic'
 import { Title } from '../components/Title'
 import { services } from '../data/services'
 import { NotFound } from './NotFound'
@@ -13,31 +16,33 @@ export function ServiceDetail() {
   return (
     <>
       <Title>{s.name}</Title>
-      <header className="banner" key={s.slug}>
-        <Clip name={s.clip} label={s.clipText} eager />
-        <div className="wrap banner-in"><h1>{s.name}</h1><p>{s.headline}</p></div>
+      <header className="wrap hero page" data-beat={s.shape}>
+        <div className="hero-in">
+          <Kinetic as="h1">{s.name}</Kinetic>
+          <p className="lead">{s.headline} {s.summary}</p>
+          <Btn to={`/contact?service=${s.slug}`}>Enquire about this</Btn>
+        </div>
       </header>
-      <section className="wrap sec intro">
-        <p className="lead">{s.summary}</p>
-        <dl className="facts">{s.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-        <Link to={`/contact?service=${s.slug}`} className="btn">Enquire about this<Icon name="arrow" /></Link>
-      </section>
-      <section className="mist">
-        <div className="wrap sec split">
-          <h2>What we do</h2>
-          <ul className="promises">{s.scope.map((x) => <li key={x.title}><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
+      <dl className="wrap facts">{s.facts.map(([k, v], i) => <div key={k} data-in style={{ '--i': i } as CSSProperties}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div className="wrap wide" data-beat="dust"><Film name={s.clip} label={s.clipText} /></div>
+      <section className="wrap beat" data-beat="strata" data-side="left">
+        <div className="half right">
+          <Kinetic>What we do</Kinetic>
+          <ul className="promises">{s.scope.map((x, i) => <li key={x.title} data-in style={{ '--i': i } as CSSProperties}><h3>{x.title}</h3><p>{x.text}</p></li>)}</ul>
         </div>
       </section>
       {s.tests && (
-        <section className="wrap sec">
-          <h2>Tests and standards</h2>
-          <ul className="tests">{s.tests.map((t) => <li key={t.name}><h3>{t.name}</h3><span>{t.code}</span><p>{t.use}</p></li>)}</ul>
+        <section className="wrap sec" data-beat="earth">
+          <Kinetic>Tests and standards</Kinetic>
+          <ul className="tests">{s.tests.map((t) => <li key={t.name} data-in><h3>{t.name}</h3><span>{t.code}</span><p>{t.use}</p></li>)}</ul>
         </section>
       )}
       {s.slug === 'soil-testing' && <div className="wrap"><EmbankmentTool /></div>}
-      <section className="wrap sec pair">
-        <div><h2>What you receive</h2><ul className="ticks">{s.receive.map((x) => <li key={x}><Icon name="check" />{x}</li>)}</ul></div>
-        <div><h2>What we need from you</h2><ul className="ticks plain">{s.needFromYou.map((x) => <li key={x}>{x}</li>)}</ul></div>
+      <section className="wrap beat" data-beat="cores">
+        <div className="pair">
+          <div><Kinetic>What you receive</Kinetic><ul className="ticks">{s.receive.map((x) => <li key={x} data-in><Icon name="check" />{x}</li>)}</ul></div>
+          <div><Kinetic>What we need from you</Kinetic><ul className="ticks">{s.needFromYou.map((x) => <li key={x} data-in>{x}</li>)}</ul></div>
+        </div>
       </section>
     </>
   )

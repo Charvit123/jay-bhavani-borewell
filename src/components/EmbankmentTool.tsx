@@ -6,7 +6,7 @@ export function EmbankmentTool() {
   const [height, setHeight] = useState('9')
   const r = embankmentBoreholes(Number(length), Number(height))
   return (
-    <section className="tool">
+    <section className="tool panel">
       <div>
         <h2>How many boreholes for a high embankment?</h2>
         <p>A first estimate for bridge approaches, based on IRC:75-2015. Your engineer fixes the final number, and soft ground needs more.</p>
@@ -22,7 +22,7 @@ export function EmbankmentTool() {
       <div className="tool-out" aria-live="polite">
         {r ? (
           <>
-            <p className="tool-big">{r.count} boreholes</p>
+            <p className="tool-big" key={`${r.count}-${r.depth}`}>{r.count} boreholes</p>
             <p>About {r.depth} m deep each, {r.metres} m of drilling in total. A hole can stop earlier in rock or very dense soil.</p>
           </>
         ) : (

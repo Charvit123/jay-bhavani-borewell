@@ -1,5 +1,5 @@
-/** Share of the section height where each depth in metres is reached. The drawing is not to scale. */
-const scale: [number, number][] = [[0, 0], [0.14, 3], [0.36, 40], [0.6, 120], [0.9, 300], [1, 300]]
+/** Share of the scroll where each depth in metres is reached. The drawing is not to scale. */
+const scale: [number, number][] = [[0, 0], [0.1, 0], [0.28, 3], [0.48, 40], [0.72, 200], [0.96, 300], [1, 300]]
 
 export function depthAt(share: number) {
   const s = Math.min(1, Math.max(0, share))
@@ -8,3 +8,6 @@ export function depthAt(share: number) {
   const [b, db] = scale[i]
   return da + ((s - a) / (b - a)) * (db - da)
 }
+
+/** Which service is being shown, or -1 for the question at the start. */
+export const stopAt = (share: number) => [0.1, 0.3, 0.52, 0.75].filter((at) => share >= at).length - 1

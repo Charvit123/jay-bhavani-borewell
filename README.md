@@ -1,6 +1,6 @@
 # Jay Bhavani Borewell
 
-React 19, TypeScript, Vite and React Router. No backend.
+React 19, TypeScript, Vite, React Router and three.js. No backend. The design is described in `docs/design.md`.
 
 ## Run it
 
@@ -29,10 +29,11 @@ npm test
 | `src/data/places.ts` | Dots on the Projects map. Put place names in `workedIn` |
 | `src/data/enquiryOptions.ts` | Dropdown choices in the enquiry form |
 | `public/photos/` | Your real photos. List them in `photos` in `site.ts` |
-| `public/video/` | The 3D scenes (`.mp4`) and their still images (`.jpg`). `hero-tall` is the phone version of `hero`. Real site footage with the same file names also works. If you replace them all, remove the 3D note in `Layout.tsx` |
-| `public/images/` | The cut through the ground on the home page, for wide screens and phones |
+| `public/video/` | The rendered films (`.mp4`) and their still images (`.jpg`). The Services and Rental pages use all but `hero` and `hero-tall`, which are kept for later. Real site footage with the same file names also works. If you replace them all, remove the 3D note in `Layout.tsx` |
+| `public/images/` | The earlier realistic cut through the ground. Not used now, kept for later |
+| `src/world/` | The 3D world behind the pages. `shapes.ts` makes the shapes, `looks.ts` sets their colours. Any part of a page with `data-beat="name"` brings up that shape |
 
-To change the name, edit `companyName` in `site.ts` and the titles in `index.html`. The logo files are `logo.svg` (top bar), `logo-full.svg` (white backgrounds), `logo-full-light.svg` (footer) and `favicon.svg`, all in `public/`.
+To change the name, edit `companyName` in `site.ts` and the titles in `index.html`. The logo files are `logo-light.svg` (top bar), `logo-full-light.svg` (opening and footer) and `favicon.svg`, all in `public/`. `logo.svg` and `logo-full.svg` are for white backgrounds.
 
 ## Still to do
 

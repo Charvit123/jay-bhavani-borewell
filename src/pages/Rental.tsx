@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Clip } from '../components/Clip'
+import { Film } from '../components/Clip'
+import { Kinetic } from '../components/Kinetic'
 import { Pick, PickBar } from '../components/PickList'
 import { Title } from '../components/Title'
 import { site } from '../config/site'
@@ -16,13 +17,13 @@ export function Rental() {
   return (
     <>
       <Title>Drilling rigs and soil testing machines on rent</Title>
-      <header className="banner">
-        <Clip name="rental" label="Visualisation: light moves over a truck-mounted drilling rig in a dark studio" eager />
-        <div className="wrap banner-in"><h1>Rigs on rent</h1><p>By the day, the month or the metre. With our operator or without.</p></div>
+      <header className="wrap hero page" data-beat="rig">
+        <div className="hero-in"><Kinetic as="h1">Rigs on rent</Kinetic><p className="lead">By the day, the month or the metre. With our operator or without.</p></div>
       </header>
-      <section className="wrap sec">
+      <div className="wrap wide"><Film name="rental" label="Visualisation: light moves over a truck-mounted drilling rig in a dark studio" /></div>
+      <section className="wrap sec" data-beat="dust">
         <div className="bar-head">
-          <h2>{machineListConfirmed ? 'Pick your machines' : 'Which type of machine do you need?'}</h2>
+          <Kinetic>{machineListConfirmed ? 'Pick your machines' : 'Which type of machine do you need?'}</Kinetic>
           <fieldset className="seg">
             <legend>Ground at your site</legend>
             {filters.map((f) => <label key={f}><input type="radio" name="ground" checked={ground === f} onChange={() => setGround(f)} /><span>{f === 'All' ? 'Not sure' : f}</span></label>)}
@@ -48,9 +49,9 @@ export function Rental() {
           ))}
         </ul>
       </section>
-      <section className="mist">
-        <div className="wrap sec split">
-          <h2>Field test sets</h2>
+      <section className="wrap beat" data-beat="soil">
+        <div>
+          <Kinetic>Field test sets</Kinetic>
           <ul className="picks">{testSets.map((t) => <li key={t.slug}><Pick slug={t.slug} picks={picks} toggle={toggle}><b>{t.name}</b>{t.text}</Pick></li>)}</ul>
         </div>
       </section>

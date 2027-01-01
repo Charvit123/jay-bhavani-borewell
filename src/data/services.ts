@@ -6,6 +6,8 @@ export interface Service {
   headline: string
   summary: string
   clip: Clip
+  /** Shape in the 3D world, see src/world/shapes.ts */
+  shape: string
   clipText: string
   facts: [string, string][]
   scope: { title: string; text: string }[]
@@ -18,6 +20,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: 'water-borewells',
+    shape: 'water',
     name: 'Water borewells',
     headline: 'Water, from first metre to first flow.',
     summary: 'Borewells for factories, townships, farms and project sites, drilled by the method your ground needs.',
@@ -35,6 +38,7 @@ export const services: Service[] = [
   },
   {
     slug: 'soil-testing',
+    shape: 'soil',
     name: 'Soil testing',
     headline: 'Build on facts about the ground.',
     summary: 'Boreholes, field tests and laboratory reports for buildings, metro lines, roads, bridges and plants.',
@@ -61,6 +65,7 @@ export const services: Service[] = [
   },
   {
     slug: 'solar-drilling',
+    shape: 'solar',
     name: 'Solar plant drilling',
     headline: 'Thousands of holes, all in line.',
     summary: 'Foundation holes for solar mounting structures, in soft soil and in rock where piles cannot be driven.',
@@ -78,6 +83,7 @@ export const services: Service[] = [
   },
   {
     slug: 'mining-drilling',
+    shape: 'mine',
     name: 'Mine drilling',
     headline: 'Know the ore before you dig.',
     summary: 'Core drilling for exploration, blast holes for production, and wells that keep the pit dry.',
@@ -95,6 +101,7 @@ export const services: Service[] = [
   },
   {
     slug: 'oil-gas-sites',
+    shape: 'oil',
     name: 'Oil and gas site services',
     headline: 'Ready before the big rig arrives.',
     summary: 'Water borewells and soil investigation for ONGC and other oil and gas sites, camps and installations.',

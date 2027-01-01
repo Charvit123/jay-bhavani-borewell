@@ -1,7 +1,9 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { Clip } from '../components/Clip'
+import { Btn } from '../components/Btn'
 import { Descent } from '../components/Descent'
 import { Icon } from '../components/Icon'
+import { Kinetic, LightUp } from '../components/Kinetic'
 import { Photos, Record } from '../components/Record'
 import { Title } from '../components/Title'
 import { site } from '../config/site'
@@ -15,37 +17,45 @@ const proof = [
   { title: 'One base, all of India', text: 'Our rigs are on wheels. We start from Rajkot and work in any state.' },
 ]
 
-const tiles = [
-  ...services.slice(0, 4).map((s) => ({ to: `/services/${s.slug}`, name: s.name, text: s.headline, clip: s.clip, label: s.clipText })),
-  { to: '/rental', name: 'Rigs on rent', text: 'Your project. Our machines.', clip: 'rental' as const, label: 'Visualisation: light moves over a truck-mounted drilling rig in a dark studio' },
+const jobs = [
+  ...services.slice(0, 4).map((s) => ({ to: `/services/${s.slug}`, name: s.name, text: s.headline, shape: s.shape, depth: s.facts[0][1] })),
+  { to: '/rental', name: 'Rigs on rent', text: 'Your project. Our machines.', shape: 'rig', depth: null },
 ]
 
 export function Home() {
   return (
     <>
       <Title>Borewells, soil testing and foundation drilling</Title>
-      <section className="hero">
-        <Clip name="hero" eager label="Visualisation: a truck-mounted rig drills at sunrise, with dust rising from the hole" />
+      <section className="hero" data-beat="surface" data-drill="hero">
         <div className="wrap hero-in">
-          <h1>Every big project starts below ground.</h1>
-          <p>Borewells, soil investigation and foundation drilling for industry, infrastructure and energy. Based in Rajkot, working across India.</p>
-          <Link to="/services" className="btn">Our services<Icon name="arrow" /></Link>
+          <Kinetic as="h1">Every big project starts below ground.</Kinetic>
+          <p className="lead">Borewells, soil investigation and foundation drilling for industry, infrastructure and energy. Based in Rajkot, working across India.</p>
+          <Btn to="/services">Our services</Btn>
         </div>
+        <p className="cue" aria-hidden="true"><i />Scroll to drill</p>
       </section>
 
-      <section className="wrap sec trust">
-        <h2>The ground decides what a project costs. We tell you the truth about it before you commit.</h2>
-        <ul className="proof">{proof.map((p) => <li key={p.title}><Icon name="check" size={26} /><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
+      <section className="wrap beat say" data-beat="strata">
+        <LightUp>The ground decides what a project costs. We tell you the truth about it before you commit.</LightUp>
       </section>
 
-      <section className="tiles-sec" aria-labelledby="work">
-        <div className="wrap head"><h2 id="work">What we do</h2></div>
-        <ul className="tiles">
-          {tiles.map((t) => (
-            <li key={t.to}>
-              <Clip name={t.clip} label={t.label} />
-              <div className="tile-text"><h3><Link to={t.to}>{t.name}</Link></h3><p>{t.text}</p></div>
-              <span className="go"><Icon name="arrow" /></span>
+      <section className="wrap beat" data-beat="cores" data-side="left">
+        <ul className="proof">
+          {proof.map((p, i) => <li key={p.title} data-in style={{ '--i': i } as CSSProperties}><span className="tick"><Icon name="check" size={26} /></span><h3>{p.title}</h3><p>{p.text}</p></li>)}
+        </ul>
+      </section>
+
+      <section aria-labelledby="work">
+        <h2 id="work" className="wrap jobs-title">What we do</h2>
+        <ul className="jobs">
+          {jobs.map((j, i) => (
+            <li key={j.to} className={i % 2 ? 'beat flip' : 'beat'} data-beat={j.shape} data-side={i % 2 ? 'left' : 'right'}>
+              <Link to={j.to} className="wrap job">
+                <Kinetic as="h3">{j.name}</Kinetic>
+                <p className="lead">{j.text}</p>
+                {j.depth && <p className="job-depth">{j.depth} <span>typical depth</span></p>}
+                <span className="go">Open<Icon name="arrow" /></span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -57,25 +67,22 @@ export function Home() {
 
       <Descent />
 
-      <section className="wrap sec split">
-        <h2>From first call to final log</h2>
-        <ol className="steps">{steps.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
-      </section>
-
-      <section className="about-home">
-        <div className="wrap sec">
-          <div className="split">
-            <h2>Who we are</h2>
-            <div>
-              <p className="lead">{site.companyName} is a drilling and soil investigation company from Rajkot. We work for the people who carry the risk of a project: the plant owner, the contractor, the engineer who signs the drawing.</p>
-              <p className="lead">They need a crew that arrives ready, follows the site’s rules and reports what it finds, good or bad. That is the company we run.</p>
-              <Link to="/about" className="more">About us<Icon name="arrow" /></Link>
-            </div>
-          </div>
-          <Record />
-          <Photos />
+      <section className="wrap beat" data-beat="spiral" data-side="left">
+        <div className="half right">
+          <Kinetic>From first call to final log</Kinetic>
+          <ol className="steps" data-p>{steps.map((s, i) => <li key={s.title} data-in style={{ '--i': i } as CSSProperties}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
         </div>
       </section>
+
+      <section className="wrap beat" data-beat="basalt">
+        <div className="half">
+          <Kinetic>Who we are</Kinetic>
+          <p className="lead">{site.companyName} is a drilling and soil investigation company from Rajkot. We work for the people who carry the risk of a project: the plant owner, the contractor, the engineer who signs the drawing.</p>
+          <p className="lead">They need a crew that arrives ready, follows the site’s rules and reports what it finds, good or bad. That is the company we run.</p>
+          <Link to="/about" className="more">Our story<Icon name="arrow" /></Link>
+        </div>
+      </section>
+      <div className="wrap"><Record /><Photos /></div>
     </>
   )
 }

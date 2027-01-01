@@ -1,5 +1,6 @@
+import { Kinetic } from '../components/Kinetic'
 import { Title } from '../components/Title'
-import { IndiaMap, WorkMap } from '../components/WorkMap'
+import { WorkMap } from '../components/WorkMap'
 import { asset, site } from '../config/site'
 import { projects } from '../data/company'
 import { regions } from '../data/regions'
@@ -8,14 +9,13 @@ export function Projects() {
   return (
     <>
       <Title>Projects</Title>
-      <div className="wrap sec place">
-        <div>
-          <h1>Anywhere in India. Leave it to us.</h1>
+      <header className="wrap hero page" data-beat="india">
+        <div className="hero-in">
+          <Kinetic as="h1">Anywhere in India. Leave it to us.</Kinetic>
           <p className="lead">Our base is Rajkot and our home ground is Gujarat and Madhya Pradesh. The rigs are on wheels, so your site can be in any state.</p>
         </div>
-        <IndiaMap />
-      </div>
-      <section className="mist"><div className="wrap sec"><h2>Gujarat and Madhya Pradesh</h2><WorkMap /></div></section>
+      </header>
+      <section className="wrap sec" data-beat="dust"><Kinetic>Gujarat and Madhya Pradesh</Kinetic><WorkMap /></section>
       {projects.length > 0 ? (
         <section className="wrap sec">
           <h2>Finished work</h2>
@@ -28,10 +28,11 @@ export function Projects() {
       ) : (
         site.reviewMode && <div className="wrap sec"><h2>Finished work</h2><div className="todo tall">Your project details and photos go here</div></div>
       )}
-      <section className="wrap sec split">
-        <div><h2>One country, six kinds of ground</h2><p className="lead">The right method depends on where you are. We check your exact location before we give a price.</p></div>
+      <section className="wrap beat" data-beat="strata" data-side="left">
+        <div className="half right"><Kinetic>One country, six kinds of ground</Kinetic><p className="lead">The right method depends on where you are. We check your exact location before we give a price.</p>
         <div className="acc">
           {regions.map((r) => <details key={r.name}><summary>{r.name}</summary><p>{r.states}.</p><p><b>Ground:</b> {r.ground.toLowerCase()}.</p><p><b>Usual method:</b> {r.method}.</p></details>)}
+        </div>
         </div>
       </section>
       <p className="wrap credit">Map outlines: <a href="https://github.com/datameet/maps">DataMeet India community</a>, CC BY 4.0, simplified.</p>

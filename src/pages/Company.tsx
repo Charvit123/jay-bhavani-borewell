@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '../components/Icon'
+import { Kinetic } from '../components/Kinetic'
 import { Title } from '../components/Title'
 import { site } from '../config/site'
 import { industries, practice, vendorPapers } from '../data/company'
@@ -9,28 +11,32 @@ export function Company() {
   return (
     <>
       <Title>For companies</Title>
-      <div className="wrap page-head">
-        <h1>Made for project teams</h1>
-        <p className="lead">For EPC contractors, developers, mine operators and consultants who need a drilling partner that fits into their systems.</p>
-      </div>
-      <section className="wrap sec split top-0">
-        <h2>How we run a job</h2>
-        <ul className="promises">{practice.map((p) => <li key={p.title}><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
+      <header className="wrap hero page" data-beat="rig">
+        <div className="hero-in">
+          <Kinetic as="h1">Made for project teams</Kinetic>
+          <p className="lead">For EPC contractors, developers, mine operators and consultants who need a drilling partner that fits into their systems.</p>
+        </div>
+      </header>
+      <section className="wrap beat" data-beat="spiral" data-side="left">
+        <div className="half right">
+          <Kinetic>How we run a job</Kinetic>
+          <ul className="promises">{practice.map((p, i) => <li key={p.title} data-in style={{ '--i': i } as CSSProperties}><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
+        </div>
       </section>
       {papers.length > 0 && (
-        <section className="dark">
-          <div className="wrap sec split">
-            <div>
-              <h2>Vendor papers</h2>
-              <p className="lead">The papers we hold, for your purchase team. Ask for the set with your enquiry.</p>
-            </div>
-            <ul className="papers">{papers.map((p) => <li key={p.name}>{p.name}{p.have ? <b className="yes"><Icon name="check" />Yes</b> : <mark className="fill">Do you have this?</mark>}</li>)}</ul>
+        <section className="wrap beat" data-beat="cores">
+          <div className="half">
+            <Kinetic>Vendor papers</Kinetic>
+            <p className="lead">The papers we hold, for your purchase team. Ask for the set with your enquiry.</p>
+            <ul className="papers">{papers.map((p, i) => <li key={p.name} data-in style={{ '--i': i } as CSSProperties}>{p.name}{p.have ? <b className="yes"><Icon name="check" />Yes</b> : <mark className="fill">Do you have this?</mark>}</li>)}</ul>
           </div>
         </section>
       )}
-      <section className="wrap sec split">
-        <h2>Who we work for</h2>
-        <ul className="ind">{industries.map((i) => <li key={i.name}><Link to={i.to}>{i.name}</Link><span>{i.work}</span></li>)}</ul>
+      <section className="wrap beat" data-beat="solar" data-side="left">
+        <div className="half right">
+          <Kinetic>Who we work for</Kinetic>
+          <ul className="ind">{industries.map((i) => <li key={i.name} data-in><Link to={i.to}>{i.name}</Link><span>{i.work}</span></li>)}</ul>
+        </div>
       </section>
     </>
   )

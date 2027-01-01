@@ -2,7 +2,8 @@ import { expect, test } from 'vitest'
 import { site } from '../config/site'
 import { regionMap, toMap } from '../data/mapShapes'
 import { places, sampleDots, workedIn } from '../data/places'
-import { depthAt } from './depth'
+import { beatAt, stepMorph, type Morph } from './beats'
+import { depthAt, stopAt } from './depth'
 import { embankmentBoreholes } from './boreholes'
 import { enquiryMessage, whatsappLink } from './enquiry'
 
@@ -36,4 +37,31 @@ test('depth gauge runs from the surface to 300 m and never goes back up', () => 
   expect(d[20]).toBe(300)
   expect(depthAt(-1)).toBe(0)
   expect(d.every((x, i) => i === 0 || x >= d[i - 1])).toBe(true)
+  expect([0, 0.2, 0.4, 0.6, 1].map(stopAt)).toEqual([-1, 0, 1, 2, 3])
+})
+
+const beats = [{ shape: 'a', top: 0, bottom: 800 }, { shape: 'b', top: 800, bottom: 1600 }, { shape: 'c', top: 2400, bottom: 2500 }]
+
+test('a beat holds its shape in the middle of the screen and changes in between', () => {
+  expect(beatAt([], 0, 800)).toBeNull()
+  expect(beatAt(beats, 0, 800)).toEqual({ from: 0, to: 0, mix: 0 })
+  expect(beatAt(beats, 400, 800)).toMatchObject({ from: 0, to: 1, mix: 0.5 })
+  expect(beatAt(beats, 800, 800)).toEqual({ from: 1, to: 1, mix: 0 })
+  expect(beatAt(beats, 9000, 800)).toEqual({ from: 2, to: 2, mix: 0 })
+})
+
+test('the morph always arrives, and never jumps between unrelated shapes', () => {
+  let s: Morph = { a: 'x', b: 'y', m: 0.4 }
+  const want = { a: 'a', b: 'b', mix: 0.3 }
+  for (let i = 0; i < 400; i++) {
+    const n = stepMorph(s, want, 1 / 60)
+    // What is on screen before a change of pair must also be there after it
+    const was = s.m < 0.02 ? s.a : s.m > 0.98 ? s.b : null
+    if (n.a !== s.a || n.b !== s.b) expect([n.a, n.b]).toContain(was)
+    s = n
+  }
+  expect(s).toMatchObject({ a: 'a', b: 'b' })
+  expect(s.m).toBeCloseTo(0.3, 1)
+  for (let i = 0; i < 400; i++) s = stepMorph(s, { a: 'z', b: 'z', mix: 0 }, 1 / 60)
+  expect(s.m < 0.02 ? s.a : s.b).toBe('z')
 })

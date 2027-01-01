@@ -1,13 +1,16 @@
-import { Link } from 'react-router-dom'
+import { Btn } from '../components/Btn'
+import { Kinetic } from '../components/Kinetic'
 import { Title } from '../components/Title'
 
 export function NotFound() {
   return (
-    <div className="wrap page-head">
+    <div className="wrap hero page lost" data-beat="hole">
       <Title>Page not found</Title>
-      <h1>Nothing at this depth</h1>
-      <p className="lead">This page does not exist or has moved.</p>
-      <Link to="/" className="btn">Go to the home page</Link>
+      <div className="hero-in">
+        <Kinetic as="h1">Nothing at this depth</Kinetic>
+        <p className="lead">This page does not exist or has moved.</p>
+        <Btn to="/">Back to the surface</Btn>
+      </div>
     </div>
   )
 }
